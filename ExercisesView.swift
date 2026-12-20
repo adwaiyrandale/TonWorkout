@@ -72,9 +72,7 @@ struct ExercisesView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                Text("TON TRACKER")
-                    .font(.headline.weight(.black))
-                    .foregroundColor(.white)
+                TonBrandLockup()
             }
         }
         .sheet(isPresented: $showAddExercise) { AddExerciseView() }
@@ -85,15 +83,7 @@ struct ExerciseLibraryRow: View {
     let exercise: Exercise
 
     var muscleColor: Color {
-        switch exercise.muscleGroup.lowercased() {
-        case "chest":     return Color(hex: "#49f4c8")
-        case "back":      return Color(hex: "#47fce3")
-        case "legs":      return Color(hex: "#3B82F6")
-        case "shoulders": return Color(hex: "#a855f7")
-        case "arms":      return Color(hex: "#f59e0b")
-        case "core":      return Color(hex: "#ef4444")
-        default:          return Color.appSecondary
-        }
+        .appAccent
     }
 
     var body: some View {

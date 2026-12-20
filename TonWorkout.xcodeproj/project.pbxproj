@@ -20,6 +20,12 @@
 		CEE14E1A087AA2916398B8AF /* WorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7FC6534872AD46C69A60029 /* WorkoutView.swift */; };
 		ED7492064B7FDC80203FD827 /* TemplateEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E21B2B3015748F55D7D39C /* TemplateEditorView.swift */; };
 		F9DF0320F7F4D96B4F193D7C /* SelectExerciseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5976B8D6E0884F43663242D /* SelectExerciseView.swift */; };
+		1B1049E91D9F2A7D43B77C09 /* WorkoutActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A1049E91D9F2A7D43B77C09 /* WorkoutActivityAttributes.swift */; };
+		1B1049E91D9F2A7D43B77C0A /* WorkoutLiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A1049E91D9F2A7D43B77C0A /* WorkoutLiveActivityManager.swift */; };
+		1B1049E91D9F2A7D43B77C0B /* WorkoutActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A1049E91D9F2A7D43B77C09 /* WorkoutActivityAttributes.swift */; };
+		1B1049E91D9F2A7D43B77C0C /* WorkoutLiveActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A1049E91D9F2A7D43B77C0D /* WorkoutLiveActivityWidget.swift */; };
+		1B1049E91D9F2A7D43B77C0E /* TonWorkoutLiveActivity.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 1A1049E91D9F2A7D43B77C0F /* TonWorkoutLiveActivity.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		2B2201A0C83146398DFE0101 /* CSVExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B2201A0C83146398DFE0102 /* CSVExporter.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -38,6 +44,12 @@
 		C5976B8D6E0884F43663242D /* SelectExerciseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectExerciseView.swift; sourceTree = "<group>"; };
 		D0B69A570030C208E644C2B0 /* TonWorkout.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TonWorkout.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EE5F5CA5490B9C724CFEE52B /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		1A1049E91D9F2A7D43B77C09 /* WorkoutActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutActivityAttributes.swift; sourceTree = "<group>"; };
+		1A1049E91D9F2A7D43B77C0A /* WorkoutLiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutLiveActivityManager.swift; sourceTree = "<group>"; };
+		1A1049E91D9F2A7D43B77C0D /* WorkoutLiveActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutLiveActivityWidget.swift; sourceTree = "<group>"; };
+		1A1049E91D9F2A7D43B77C10 /* WorkoutActivityExtension-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = WorkoutActivityExtension-Info.plist; sourceTree = "<group>"; };
+		1A1049E91D9F2A7D43B77C0F /* TonWorkoutLiveActivity.appex */ = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; includeInIndex = 0; path = TonWorkoutLiveActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		2B2201A0C83146398DFE0102 /* CSVExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVExporter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -45,6 +57,7 @@
 			isa = PBXGroup;
 			children = (
 				D0B69A570030C208E644C2B0 /* TonWorkout.app */,
+				1A1049E91D9F2A7D43B77C0F /* TonWorkoutLiveActivity.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -72,6 +85,11 @@
 				96E21B2B3015748F55D7D39C /* TemplateEditorView.swift */,
 				7FD97712A8CFF7CE884F9C9A /* TemplatesView.swift */,
 				EE5F5CA5490B9C724CFEE52B /* Theme.swift */,
+				1A1049E91D9F2A7D43B77C09 /* WorkoutActivityAttributes.swift */,
+				1A1049E91D9F2A7D43B77C0A /* WorkoutLiveActivityManager.swift */,
+				1A1049E91D9F2A7D43B77C0D /* WorkoutLiveActivityWidget.swift */,
+				1A1049E91D9F2A7D43B77C10 /* WorkoutActivityExtension-Info.plist */,
+				2B2201A0C83146398DFE0102 /* CSVExporter.swift */,
 				0A72427AE761D7B8E63AF407 /* TonWorkoutApp.swift */,
 				A7FC6534872AD46C69A60029 /* WorkoutView.swift */,
 			);
@@ -87,10 +105,12 @@
 			buildConfigurationList = 775853DE6F1EF67F5B833DB7 /* Build configuration list for PBXNativeTarget "TonWorkout" */;
 			buildPhases = (
 				48BFF1879DC070872CC60667 /* Sources */,
+				1B1049E91D9F2A7D43B77C12 /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				1A1049E91D9F2A7D43B77C14 /* PBXTargetDependency */,
 			);
 			name = TonWorkout;
 			packageProductDependencies = (
@@ -99,7 +119,40 @@
 			productReference = D0B69A570030C208E644C2B0 /* TonWorkout.app */;
 			productType = "com.apple.product-type.application";
 		};
+		1A1049E91D9F2A7D43B77C11 /* TonWorkoutLiveActivity */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A1049E91D9F2A7D43B77C15 /* Build configuration list for PBXNativeTarget "TonWorkoutLiveActivity" */;
+			buildPhases = (
+				1A1049E91D9F2A7D43B77C13 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TonWorkoutLiveActivity;
+			productName = TonWorkoutLiveActivity;
+			productReference = 1A1049E91D9F2A7D43B77C0F /* TonWorkoutLiveActivity.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
+
+/* Begin PBXContainerItemProxy section */
+		1A1049E91D9F2A7D43B77C18 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4B215DE6041ADCE665BBC619 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1A1049E91D9F2A7D43B77C11;
+			remoteInfo = TonWorkoutLiveActivity;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		1A1049E91D9F2A7D43B77C14 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1A1049E91D9F2A7D43B77C11 /* TonWorkoutLiveActivity */;
+			targetProxy = 1A1049E91D9F2A7D43B77C18 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXProject section */
 		4B215DE6041ADCE665BBC619 /* Project object */ = {
@@ -108,9 +161,12 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
-					44931CEB3D1ED42527892654 = {
-						DevelopmentTeam = "";
-					};
+				44931CEB3D1ED42527892654 = {
+					DevelopmentTeam = "";
+				};
+				1A1049E91D9F2A7D43B77C11 = {
+					DevelopmentTeam = "";
+				};
 				};
 			};
 			buildConfigurationList = C6D8AAF16082BE0483AF52FA /* Build configuration list for PBXProject "TonWorkout" */;
@@ -128,6 +184,7 @@
 			projectRoot = "";
 			targets = (
 				44931CEB3D1ED42527892654 /* TonWorkout */,
+				1A1049E91D9F2A7D43B77C11 /* TonWorkoutLiveActivity */,
 			);
 		};
 /* End PBXProject section */
@@ -150,7 +207,30 @@
 				94D429C8631E6808879484FF /* Theme.swift in Sources */,
 				4A0BDC931A0B5666EBE9E4AC /* TonWorkoutApp.swift in Sources */,
 				CEE14E1A087AA2916398B8AF /* WorkoutView.swift in Sources */,
+				1B1049E91D9F2A7D43B77C09 /* WorkoutActivityAttributes.swift in Sources */,
+				1B1049E91D9F2A7D43B77C0A /* WorkoutLiveActivityManager.swift in Sources */,
+				2B2201A0C83146398DFE0101 /* CSVExporter.swift in Sources */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1A1049E91D9F2A7D43B77C13 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B1049E91D9F2A7D43B77C0B /* WorkoutActivityAttributes.swift in Sources */,
+				1B1049E91D9F2A7D43B77C0C /* WorkoutLiveActivityWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1B1049E91D9F2A7D43B77C12 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				1B1049E91D9F2A7D43B77C0E /* TonWorkoutLiveActivity.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
@@ -317,6 +397,40 @@
 			};
 			name = Debug;
 		};
+		1A1049E91D9F2A7D43B77C16 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = "WorkoutActivityExtension-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.adwaiy.tonworkout.liveactivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		1A1049E91D9F2A7D43B77C17 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = "WorkoutActivityExtension-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.adwaiy.tonworkout.liveactivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -325,6 +439,15 @@
 			buildConfigurations = (
 				70DF34E15CD449D7E34A0122 /* Debug */,
 				437C4597827153D01BADDC41 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1A1049E91D9F2A7D43B77C15 /* Build configuration list for PBXNativeTarget "TonWorkoutLiveActivity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A1049E91D9F2A7D43B77C16 /* Debug */,
+				1A1049E91D9F2A7D43B77C17 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

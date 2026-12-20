@@ -12,12 +12,14 @@ struct TemplateExerciseConfig: Identifiable {
 struct TemplateEditorView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @AppStorage("weightUnit") private var weightUnit = "lbs"
 
     let template: WorkoutTemplate?
 
     @State private var name: String = ""
     @State private var configs: [TemplateExerciseConfig] = []
     @State private var showSelectExercise = false
+    @State private var saveError: String?
 
     var body: some View {
         NavigationStack {
@@ -77,6 +79,14 @@ struct TemplateEditorView: View {
                     configs.append(TemplateExerciseConfig(exercise: exercise))
                 }
             }
+            .alert("Couldn’t save routine", isPresented: Binding(
+                get: { saveError != nil },
+                set: { if !$0 { saveError = nil } }
+            )) {
+                Button("OK", role: .cancel) { saveError = nil }
+            } message: {
+                Text(saveError ?? "Your changes are still here. Please try again.")
+            }
             .onAppear { loadTemplate() }
         }
     }
@@ -92,9 +102,8 @@ struct TemplateEditorView: View {
                 c.targetSets = te.targetSets
                 c.targetReps = te.targetReps
                 if let w = te.targetWeight, w > 0 {
-                    c.targetWeightStr = w.truncatingRemainder(dividingBy: 1) == 0
-                        ? String(format: "%.0f", w)
-                        : String(format: "%.1f", w)
+                    let displayedWeight = weightUnit == "kg" ? w * 0.45359237 : w
+                    c.targetWeightStr = displayedWeight.formatted(.number.precision(.fractionLength(0...1)))
                 }
                 return c
             }
@@ -121,15 +130,19 @@ struct TemplateEditorView: View {
                 exercise: config.exercise,
                 targetSets: config.targetSets,
                 targetReps: config.targetReps,
-                targetWeight: Double(config.targetWeightStr),
+                targetWeight: Double(config.targetWeightStr).map { weightUnit == "kg" ? $0 / 0.45359237 : $0 },
                 order: i
             )
             te.template = t
             context.insert(te)
         }
 
-        try? context.save()
-        dismiss()
+        do {
+            try context.save()
+            dismiss()
+        } catch {
+            saveError = error.localizedDescription
+        }
     }
 }
 
