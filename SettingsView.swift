@@ -7,43 +7,33 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationStack {
-            ZStack {
-                Color.appBg.ignoresSafeArea()
-
-                Form {
-                    Section("Weight Unit") {
-                        Picker("Unit", selection: $weightUnit) {
-                            Text("Pounds (lbs)").tag("lbs")
-                            Text("Kilograms (kg)").tag("kg")
-                        }
-                        .pickerStyle(.segmented)
+            Form {
+                Section {
+                    Picker("Weight unit", selection: $weightUnit) {
+                        Text("Pounds (lb)").tag("lbs")
+                        Text("Kilograms (kg)").tag("kg")
                     }
-                    .listRowBackground(Color.appCard)
-
-                    Section("Rest Timer") {
-                        HStack {
-                            Text("Default Rest")
-                                .foregroundColor(.white)
-                            Spacer()
-                            TextField("90", value: $restTimer, format: .number)
-                                .keyboardType(.numberPad)
-                                .multilineTextAlignment(.trailing)
-                                .foregroundColor(.appAccent)
-                                .frame(width: 60)
-                            Text("sec")
-                                .foregroundColor(.appSecondary)
-                        }
-                    }
-                    .listRowBackground(Color.appCard)
+                    .pickerStyle(.inline)
+                } footer: {
+                    Text("Workout weights are stored consistently and converted for display.")
                 }
-                .scrollContentBackground(.hidden)
+
+                Section {
+                    Picker("Default rest", selection: $restTimer) {
+                        Text("60 seconds").tag(60)
+                        Text("90 seconds").tag(90)
+                        Text("2 minutes").tag(120)
+                        Text("3 minutes").tag(180)
+                    }
+                } footer: {
+                    Text("Start the timer when you’re ready between sets. It resumes if you leave the app.")
+                }
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
-                        .foregroundColor(.appAccent)
                 }
             }
         }
